@@ -19,6 +19,9 @@
     <field name="arch" type="xml">
       <form>
         <header>
+          <button name="action_auto_assign" type="object" string="Générer"
+                  groups="exam_management.group_manager"
+                  invisible="state not in ('draft', 'proposed')"/>
           <button name="action_validate" type="object" string="Valider" class="btn-primary"
                   groups="exam_management.group_validator"
                   invisible="state not in ('draft', 'proposed')"/>
@@ -40,6 +43,8 @@
               <field name="rest_minutes"/>
             </group>
           </group>
+          <separator string="Contraintes non satisfaites" invisible="not issues"/>
+          <field name="issues" nolabel="1" invisible="not issues"/>
           <notebook>
             <page string="Créneaux">
               <field name="slot_ids">

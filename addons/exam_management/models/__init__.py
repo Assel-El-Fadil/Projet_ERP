@@ -5,3 +5,4 @@ from . import academic
 from . import session
 from . import exam
 from . import assignment
+from . import auto_assign
