@@ -4,6 +4,11 @@
     'summary': 'Planification des examens et des surveillances',
     'license': 'LGPL-3',
     'depends': ['base', 'mail'],
-    'data': [],
+    'data': [
+        'security/ir.access.csv',
+        'views/room_views.xml',
+        'views/proctor_views.xml',
+        'views/menus.xml',
+    ],
     'application': True,
 }

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <menuitem id="menu_exam_root" name="Examens" sequence="10"/>
+  <menuitem id="menu_exam_rooms" name="Salles" parent="menu_exam_root"
+            action="action_exam_room" sequence="10"/>
+  <menuitem id="menu_exam_proctors" name="Surveillants" parent="menu_exam_root"
+            action="action_exam_proctor" sequence="20"/>
+</odoo>

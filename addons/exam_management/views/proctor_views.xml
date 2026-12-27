@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="view_exam_proctor_list" model="ir.ui.view">
+    <field name="name">exam.proctor.list</field>
+    <field name="model">exam.proctor</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="matricule"/>
+        <field name="name"/>
+        <field name="email"/>
+        <field name="department"/>
+        <field name="proctor_type"/>
+      </list>
+    </field>
+  </record>
+
+  <record id="view_exam_proctor_form" model="ir.ui.view">
+    <field name="name">exam.proctor.form</field>
+    <field name="model">exam.proctor</field>
+    <field name="arch" type="xml">
+      <form>
+        <sheet>
+          <group>
+            <group>
+              <field name="name"/>
+              <field name="matricule"/>
+              <field name="email"/>
+              <field name="user_id"/>
+            </group>
+            <group>
+              <field name="department"/>
+              <field name="proctor_type"/>
+              <field name="max_per_day"/>
+              <field name="max_per_session"/>
+              <field name="active"/>
+            </group>
+          </group>
+          <notebook>
+            <page string="Indisponibilités">
+              <field name="unavailability_ids">
+                <list editable="bottom">
+                  <field name="date_start"/>
+                  <field name="date_end"/>
+                  <field name="reason"/>
+                </list>
+              </field>
+            </page>
+          </notebook>
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+  <record id="view_exam_proctor_search" model="ir.ui.view">
+    <field name="name">exam.proctor.search</field>
+    <field name="model">exam.proctor</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="name"/>
+        <field name="matricule"/>
+        <field name="department"/>
+        <filter name="archived" string="Inactifs" domain="[('active', '=', False)]"/>
+        <group>
+          <filter name="group_type" string="Type" context="{'group_by': 'proctor_type'}"/>
+          <filter name="group_department" string="Département" context="{'group_by': 'department'}"/>
+        </group>
+      </search>
+    </field>
+  </record>
+
+  <record id="action_exam_proctor" model="ir.actions.act_window">
+    <field name="name">Surveillants</field>
+    <field name="res_model">exam.proctor</field>
+    <field name="view_mode">list,form</field>
+  </record>
+</odoo>
