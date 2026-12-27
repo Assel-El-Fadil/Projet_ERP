@@ -1,4 +1,7 @@
 id,name,model_id,group_id/id,operation,domain
-access_room_admin,room admin,exam.room,base.group_system,crud,
-access_proctor_admin,proctor admin,exam.proctor,base.group_system,crud,
-access_unavailability_admin,unavailability admin,exam.unavailability,base.group_system,crud,
+access_room_manager,room manager,exam.room,exam_management.group_manager,crud,
+access_room_proctor,room proctor,exam.room,exam_management.group_proctor,r,
+access_proctor_manager,proctor manager,exam.proctor,exam_management.group_manager,crud,
+access_proctor_own,own profile,exam.proctor,exam_management.group_proctor,r,"[('user_id', '=', user.id)]"
+access_unavailability_manager,unavailability manager,exam.unavailability,exam_management.group_manager,crud,
+access_unavailability_proctor,unavailability proctor,exam.unavailability,exam_management.group_proctor,r,"['|', ('room_id', '!=', False), ('proctor_id.user_id', '=', user.id)]"

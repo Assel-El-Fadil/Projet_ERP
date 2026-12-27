@@ -5,6 +5,7 @@
     'license': 'LGPL-3',
     'depends': ['base', 'mail'],
     'data': [
+        'security/groups.xml',
         'security/ir.access.csv',
         'views/room_views.xml',
         'views/proctor_views.xml',
