@@ -1,3 +1,6 @@
 from . import room
 from . import proctor
 from . import unavailability
+from . import academic
+from . import session
+from . import exam

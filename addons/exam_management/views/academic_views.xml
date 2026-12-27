@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="view_exam_program_list" model="ir.ui.view">
+    <field name="name">exam.program.list</field>
+    <field name="model">exam.program</field>
+    <field name="arch" type="xml">
+      <list editable="bottom">
+        <field name="code"/>
+        <field name="name"/>
+      </list>
+    </field>
+  </record>
+
+  <record id="view_exam_group_list" model="ir.ui.view">
+    <field name="name">exam.group.list</field>
+    <field name="model">exam.group</field>
+    <field name="arch" type="xml">
+      <list editable="bottom">
+        <field name="name"/>
+        <field name="program_id"/>
+        <field name="level"/>
+        <field name="student_count"/>
+      </list>
+    </field>
+  </record>
+
+  <record id="view_exam_subject_list" model="ir.ui.view">
+    <field name="name">exam.subject.list</field>
+    <field name="model">exam.subject</field>
+    <field name="arch" type="xml">
+      <list editable="bottom">
+        <field name="code"/>
+        <field name="name"/>
+        <field name="program_id"/>
+        <field name="level"/>
+        <field name="semester"/>
+      </list>
+    </field>
+  </record>
+
+  <record id="action_exam_program" model="ir.actions.act_window">
+    <field name="name">Filières</field>
+    <field name="res_model">exam.program</field>
+    <field name="view_mode">list</field>
+  </record>
+  <record id="action_exam_group" model="ir.actions.act_window">
+    <field name="name">Groupes</field>
+    <field name="res_model">exam.group</field>
+    <field name="view_mode">list</field>
+  </record>
+  <record id="action_exam_subject" model="ir.actions.act_window">
+    <field name="name">Matières</field>
+    <field name="res_model">exam.subject</field>
+    <field name="view_mode">list</field>
+  </record>
+</odoo>

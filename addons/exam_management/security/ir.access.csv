@@ -5,3 +5,15 @@ access_proctor_manager,proctor manager,exam.proctor,exam_management.group_manage
 access_proctor_own,own profile,exam.proctor,exam_management.group_proctor,r,"[('user_id', '=', user.id)]"
 access_unavailability_manager,unavailability manager,exam.unavailability,exam_management.group_manager,crud,
 access_unavailability_proctor,unavailability proctor,exam.unavailability,exam_management.group_proctor,r,"['|', ('room_id', '!=', False), ('proctor_id.user_id', '=', user.id)]"
+access_program_manager,program manager,exam.program,exam_management.group_manager,crud,
+access_program_proctor,program proctor,exam.program,exam_management.group_proctor,r,
+access_group_manager,group manager,exam.group,exam_management.group_manager,crud,
+access_group_proctor,group proctor,exam.group,exam_management.group_proctor,r,
+access_subject_manager,subject manager,exam.subject,exam_management.group_manager,crud,
+access_subject_proctor,subject proctor,exam.subject,exam_management.group_proctor,r,
+access_slot_manager,slot manager,exam.slot,exam_management.group_manager,crud,
+access_slot_proctor,slot proctor,exam.slot,exam_management.group_proctor,r,
+access_session_manager,session manager,exam.session,exam_management.group_manager,crud,
+access_session_proctor,session proctor,exam.session,exam_management.group_proctor,r,"[('state', '=', 'published')]"
+access_exam_manager,exam manager,exam.exam,exam_management.group_manager,crud,
+access_exam_proctor,exam proctor,exam.exam,exam_management.group_proctor,r,"[('session_id.state', '=', 'published')]"

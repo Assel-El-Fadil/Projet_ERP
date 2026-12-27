@@ -2,8 +2,20 @@
 <odoo>
     <menuitem id="menu_exam_root" name="Examens" sequence="10"
             groups="exam_management.group_proctor"/>
-  <menuitem id="menu_exam_rooms" name="Salles" parent="menu_exam_root"
+    <menuitem id="menu_exam_rooms" name="Salles" parent="menu_exam_root"
             action="action_exam_room" sequence="10"/>
-  <menuitem id="menu_exam_proctors" name="Surveillants" parent="menu_exam_root"
+    <menuitem id="menu_exam_proctors" name="Surveillants" parent="menu_exam_root"
             action="action_exam_proctor" sequence="20"/>
+    <menuitem id="menu_exam_sessions" name="Sessions" parent="menu_exam_root"
+            action="action_exam_session" sequence="1"/>
+    <menuitem id="menu_exam_exams" name="Épreuves" parent="menu_exam_root"
+            action="action_exam_exam" sequence="2"/>
+    <menuitem id="menu_exam_config" name="Configuration" parent="menu_exam_root"
+            groups="exam_management.group_manager" sequence="30"/>
+    <menuitem id="menu_exam_programs" name="Filières" parent="menu_exam_config"
+            action="action_exam_program"/>
+    <menuitem id="menu_exam_groups" name="Groupes" parent="menu_exam_config"
+            action="action_exam_group"/>
+    <menuitem id="menu_exam_subjects" name="Matières" parent="menu_exam_config"
+            action="action_exam_subject"/>
 </odoo>
