@@ -17,3 +17,7 @@ access_session_manager,session manager,exam.session,exam_management.group_manage
 access_session_proctor,session proctor,exam.session,exam_management.group_proctor,r,"[('state', '=', 'published')]"
 access_exam_manager,exam manager,exam.exam,exam_management.group_manager,crud,
 access_exam_proctor,exam proctor,exam.exam,exam_management.group_proctor,r,"[('session_id.state', '=', 'published')]"
+access_line_manager,line manager,exam.room.line,exam_management.group_manager,crud,
+access_line_proctor,line proctor,exam.room.line,exam_management.group_proctor,r,"[('exam_id.session_id.state', '=', 'published')]"
+access_assignment_manager,assignment manager,exam.assignment,exam_management.group_manager,crud,
+access_assignment_own,own assignments,exam.assignment,exam_management.group_proctor,r,"[('proctor_id.user_id', '=', user.id), ('session_id.state', '=', 'published')]"

@@ -1,5 +1,5 @@
 from odoo import api, fields, models
-from odoo.exceptions import ValidationError
+from odoo.exceptions import AccessError, ValidationError
 
 
 def format_hour(value):
@@ -26,12 +26,44 @@ class ExamSession(models.Model):
     ], string='État', default='draft', required=True, readonly=True, copy=False)
     slot_ids = fields.One2many('exam.slot', 'session_id', string='Créneaux')
     exam_ids = fields.One2many('exam.exam', 'session_id', string='Épreuves')
+    max_proctors = fields.Integer(string='Surveillants max. par salle', default=3)
 
     _dates_order = models.Constraint('CHECK(date_end >= date_start)', 'Dates de session invalides.')
 
     @api.constrains('date_start', 'date_end')
     def _check_slots_inside(self):
         self.slot_ids._check_inside_session()
+
+
+    def _check_validator(self):
+        if not self.env.user.has_group('exam_management.group_validator'):
+            raise AccessError("Réservé au validateur.")
+
+    def action_validate(self):
+        self.ensure_one()
+        self._check_validator()
+        problems = [] if self.exam_ids else ["La session n'a aucune épreuve."]
+        for exam in self.exam_ids:
+            if not exam.slot_id:
+                problems.append(f"{exam.name} : aucun créneau.")
+                continue
+            seats = sum(exam.line_ids.mapped('student_count'))
+            if not exam.line_ids or seats != exam.student_count:
+                problems.append(f"{exam.name} : {seats} places affectées pour {exam.student_count} étudiants.")
+            for line in exam.line_ids:
+                if len(line.assignment_ids) < self.min_proctors:
+                    problems.append(f"{exam.name} / {line.room_id.name} : surveillants insuffisants.")
+        if problems:
+            raise ValidationError('\n'.join(problems))
+        lines = self.exam_ids.line_ids
+        lines._check_room()
+        lines.assignment_ids._check_proctor()
+        self.exam_ids._check_groups()
+        self.state = 'validated'
+
+    def action_reset_draft(self):
+        self._check_validator()
+        self.state = 'draft'
 
 
 class ExamSlot(models.Model):

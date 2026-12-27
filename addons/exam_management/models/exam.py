@@ -38,6 +38,7 @@ class ExamExam(models.Model):
     duration = fields.Float(string='Durée', required=True, default=2.0)
     date_start = fields.Datetime(string='Début', compute='_compute_dates', store=True)
     date_end = fields.Datetime(string='Fin', compute='_compute_dates', store=True)
+    line_ids = fields.One2many('exam.room.line', 'exam_id', string='Salles')
 
     _duration_positive = models.Constraint('CHECK(duration > 0)', 'La durée doit être positive.')
 
@@ -72,3 +73,15 @@ class ExamExam(models.Model):
                 raise ValidationError("Le créneau appartient à une autre session.")
             if exam.duration > slot.hour_end - slot.hour_start + 0.001:
                 raise ValidationError(f"{exam.name} : la durée dépasse le créneau.")
+
+    @api.constrains('group_ids', 'date_start', 'date_end')
+    def _check_groups(self):
+        for exam in self.filtered(lambda e: e.date_start and e.group_ids):
+            clash = self.search([
+                ('id', '!=', exam.id),
+                ('group_ids', 'in', exam.group_ids.ids),
+                ('date_start', '<', exam.date_end),
+                ('date_end', '>', exam.date_start),
+            ], limit=1)
+            if clash:
+                raise ValidationError(f"Conflit de groupe entre {exam.name} et {clash.name}.")

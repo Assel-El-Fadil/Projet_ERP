@@ -1,4 +1,5 @@
-from odoo import fields, models
+from odoo import api, fields, models
+from odoo.exceptions import ValidationError
 
 
 class ExamUnavailability(models.Model):
@@ -18,3 +19,14 @@ class ExamUnavailability(models.Model):
     _dates_order = models.Constraint(
         'CHECK(date_end > date_start)',
         'La fin doit être après le début.')
+
+    @api.constrains('room_id', 'proctor_id', 'date_start', 'date_end')
+    def _check_no_assignment(self):
+        for u in self:
+            period = [('date_start', '<', u.date_end), ('date_end', '>', u.date_start)]
+            if u.room_id and self.env['exam.room.line'].search_count(
+                    [('room_id', '=', u.room_id.id)] + period):
+                raise ValidationError("La salle a déjà un examen sur cette période.")
+            if u.proctor_id and self.env['exam.assignment'].search_count(
+                    [('proctor_id', '=', u.proctor_id.id)] + period):
+                raise ValidationError("Retirez d'abord les surveillances sur cette période.")

@@ -46,6 +46,29 @@
             </group>
           </group>
           <field name="instructions" placeholder="Consignes particulières..."/>
+          <notebook>
+            <page string="Salles et surveillants">
+              <field name="line_ids">
+                <list>
+                  <field name="room_id"/>
+                  <field name="capacity"/>
+                  <field name="student_count"/>
+                  <field name="proctor_names"/>
+                </list>
+                <form>
+                  <group>
+                    <field name="room_id" options="{'no_create': True}"/>
+                    <field name="student_count"/>
+                  </group>
+                  <field name="assignment_ids">
+                    <list editable="bottom">
+                      <field name="proctor_id" options="{'no_create': True}"/>
+                    </list>
+                  </field>
+                </form>
+              </field>
+            </page>
+          </notebook>
         </sheet>
       </form>
     </field>

@@ -4,3 +4,4 @@ from . import unavailability
 from . import academic
 from . import session
 from . import exam
+from . import assignment

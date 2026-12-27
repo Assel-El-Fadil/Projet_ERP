@@ -19,6 +19,12 @@
     <field name="arch" type="xml">
       <form>
         <header>
+          <button name="action_validate" type="object" string="Valider" class="btn-primary"
+                  groups="exam_management.group_validator"
+                  invisible="state not in ('draft', 'proposed')"/>
+          <button name="action_reset_draft" type="object" string="Remettre en brouillon"
+                  groups="exam_management.group_validator"
+                  invisible="state != 'validated'"/>
           <field name="state" widget="statusbar"/>
         </header>
         <sheet>
@@ -30,6 +36,7 @@
             </group>
             <group>
               <field name="min_proctors"/>
+              <field name="max_proctors"/>
               <field name="rest_minutes"/>
             </group>
           </group>
