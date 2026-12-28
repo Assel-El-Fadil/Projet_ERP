@@ -7,3 +7,4 @@ from . import exam
 from . import assignment
 from . import auto_assign
 from . import dashboard
+from . import schedule

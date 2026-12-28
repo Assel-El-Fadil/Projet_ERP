@@ -22,4 +22,6 @@
             action="action_my_assignments" sequence="3"/>
     <menuitem id="menu_exam_availability" name="Disponibilité des salles" parent="menu_exam_root"
             action="action_exam_availability" groups="exam_management.group_manager" sequence="25"/>
+    <menuitem id="menu_exam_schedules" name="Plannings individuels" parent="menu_exam_root"
+            action="action_exam_schedule" sequence="4"/>
 </odoo>

@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="action_report_planning" model="ir.actions.report">
+    <field name="name">Planning général</field>
+    <field name="model">exam.session</field>
+    <field name="report_type">qweb-pdf</field>
+    <field name="report_name">exam_management.report_planning</field>
+    <field name="binding_model_id" ref="model_exam_session"/>
+    <field name="binding_type">report</field>
+  </record>
+
+  <record id="action_report_schedule" model="ir.actions.report">
+    <field name="name">Planning individuel</field>
+    <field name="model">exam.schedule</field>
+    <field name="report_type">qweb-pdf</field>
+    <field name="report_name">exam_management.report_schedule</field>
+    <field name="binding_model_id" ref="model_exam_schedule"/>
+    <field name="binding_type">report</field>
+  </record>
+
+  <template id="report_planning">
+    <t t-call="web.html_container">
+      <t t-foreach="docs" t-as="doc">
+        <t t-call="web.external_layout">
+          <div class="page">
+            <h3>Planning général : <span t-field="doc.name"/></h3>
+            <table class="table table-sm table-bordered">
+              <thead>
+                <tr>
+                  <th>Date</th><th>Horaire</th><th>Examen</th>
+                  <th>Groupes</th><th>Salles et surveillants</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr t-foreach="doc._get_planning()" t-as="exam">
+                  <td t-out="exam._date_label()"/>
+                  <td t-out="exam._time_label()"/>
+                  <td t-out="exam.name"/>
+                  <td t-out="', '.join(exam.group_ids.mapped('name'))"/>
+                  <td>
+                    <div t-foreach="exam.line_ids" t-as="line">
+                      <strong t-out="line.room_id.name"/> : <span t-out="line.proctor_names"/>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </t>
+      </t>
+    </t>
+  </template>
+
+  <template id="report_schedule">
+    <t t-call="web.html_container">
+      <t t-foreach="docs" t-as="doc">
+        <t t-call="web.external_layout">
+          <div class="page">
+            <h3>Planning de surveillance</h3>
+            <p>
+              <strong t-field="doc.proctor_id.name"/><br/>
+              <span t-field="doc.session_id.name"/>
+            </p>
+            <table class="table table-sm table-bordered">
+              <thead>
+                <tr>
+                  <th>Date</th><th>Horaire</th><th>Examen</th>
+                  <th>Salle</th><th>Consignes</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr t-foreach="doc._get_duties()" t-as="duty">
+                  <td t-out="duty.exam_id._date_label()"/>
+                  <td t-out="duty.exam_id._time_label()"/>
+                  <td t-out="duty.exam_id.name"/>
+                  <td t-out="duty.line_id.room_id.name"/>
+                  <td t-out="duty.exam_id.instructions or ''"/>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </t>
+      </t>
+    </t>
+  </template>
+</odoo>
