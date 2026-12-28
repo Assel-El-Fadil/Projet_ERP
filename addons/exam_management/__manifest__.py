@@ -12,6 +12,7 @@
         'views/academic_views.xml',
         'views/session_views.xml',
         'views/exam_views.xml',
+        'views/dashboard_views.xml',
         'views/menus.xml',
     ],
     'application': True,

@@ -21,3 +21,4 @@ access_line_manager,line manager,exam.room.line,exam_management.group_manager,cr
 access_line_proctor,line proctor,exam.room.line,exam_management.group_proctor,r,"[('exam_id.session_id.state', '=', 'published')]"
 access_assignment_manager,assignment manager,exam.assignment,exam_management.group_manager,crud,
 access_assignment_own,own assignments,exam.assignment,exam_management.group_proctor,r,"[('proctor_id.user_id', '=', user.id), ('session_id.state', '=', 'published')]"
+access_availability_wizard,availability wizard,exam.availability.wizard,exam_management.group_manager,crud,
