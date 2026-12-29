@@ -24,4 +24,6 @@
             action="action_exam_availability" groups="exam_management.group_manager" sequence="25"/>
     <menuitem id="menu_exam_schedules" name="Plannings individuels" parent="menu_exam_root"
             action="action_exam_schedule" sequence="4"/>
+    <menuitem id="menu_exam_notifications" name="Envois" parent="menu_exam_root"
+            action="action_exam_notification" groups="exam_management.group_manager" sequence="26"/>
 </odoo>

@@ -24,3 +24,4 @@ access_assignment_own,own assignments,exam.assignment,exam_management.group_proc
 access_availability_wizard,availability wizard,exam.availability.wizard,exam_management.group_manager,crud,
 access_schedule_manager,schedule manager,exam.schedule,exam_management.group_manager,crud,
 access_schedule_own,own schedule,exam.schedule,exam_management.group_proctor,r,"[('proctor_id.user_id', '=', user.id), ('session_id.state', '=', 'published')]"
+access_notification_manager,notification manager,exam.notification,exam_management.group_manager,r,

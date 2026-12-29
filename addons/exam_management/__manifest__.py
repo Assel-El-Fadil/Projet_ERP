@@ -15,6 +15,7 @@
         'views/exam_views.xml',
         'views/dashboard_views.xml',
         'views/schedule_views.xml',
+        'views/publish_views.xml',
         'views/menus.xml',
     ],
     'application': True,
